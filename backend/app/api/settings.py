@@ -4,21 +4,10 @@ from sqlalchemy.orm import Session
 from app.db.session import get_db
 from app.db.models import Setting, User
 from app.schemas.setting import SettingResponse, SettingUpdate
-from app.api.auth import get_current_user
+from app.core.permissions import require_staff
 
 
 router = APIRouter(tags=["settings"])
-
-
-def require_staff(
-    current_user: User = Depends(get_current_user)
-):
-    if current_user.role != "staff":
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Staff access required."
-        )
-    return current_user
 
 
 @router.get("/settings", response_model=list[SettingResponse])

@@ -1,3 +1,4 @@
+
 import { api } from "./client"
 import type { AuthResponse, LoginRequest, SignupRequest, User } from "@/types"
 
@@ -13,14 +14,8 @@ export const authApi = {
       email: payload.email,
       password: payload.password,
       full_name: payload.full_name,
-      role: payload.role,
       company_name: payload.company_name,
     })
-
-    // //  check what backend actually returned
-    // console.log("SIGNUP RESPONSE:", data)
-    // //  specifically check token
-    // console.log("ACCESS TOKEN:", data.access_token)
 
     const user = await authApi.me(data.access_token)
     return { access_token: data.access_token, user }

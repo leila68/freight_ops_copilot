@@ -12,7 +12,7 @@ from app.db.session import get_db
 from app.db.models import User, Document, DocumentChunk
 from app.schemas.documents import DocumentResponse
 from app.api.auth import get_current_user
-from app.api.freight import require_staff
+from app.core.permissions import require_staff
 from app.services.embeddings import extract_text_from_pdf, chunk_text, embed_texts
 
 router = APIRouter(prefix="/documents", tags=["documents"])
