@@ -53,7 +53,7 @@ export const laneApi = {
     const { data } = await api.get<Lane[]>("/lanes")
     return data
   },
-  accityPairs: async (): Promise<LaneCityPair[]> => {
+  cityPairs: async (): Promise<LaneCityPair[]> => {
     const { data } = await api.get<LaneCityPair[]>("/lanes/city-pairs")
     return data
   },
