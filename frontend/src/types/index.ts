@@ -21,7 +21,6 @@ export interface SignupRequest {
   email: string
   password: string
   full_name: string      
-  role: UserRole
   company_name?: string   
 }
 

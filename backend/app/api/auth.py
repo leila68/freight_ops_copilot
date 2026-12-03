@@ -69,7 +69,7 @@ def signup(payload: UserCreate, db: Session = Depends(get_db)):
         email=payload.email,
         password_hash=hash_password(payload.password),
         full_name=payload.full_name,
-        role=payload.role,
+        role="customer",
         company_name=payload.company_name,
     )
     db.add(new_user)
