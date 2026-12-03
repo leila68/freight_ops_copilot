@@ -16,18 +16,9 @@ from app.schemas.freight import (
 )
 from app.api.auth import get_current_user
 from app.db.models import User
+from app.core.permissions import require_staff
 
 router = APIRouter(tags=["freight"])
-
-
-def require_staff(current_user: User = Depends(get_current_user)) -> User:
-    """Dependency that rejects non-staff users with a 403."""
-    if current_user.role != "staff":
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Staff access required."
-        )
-    return current_user
 
 
 # --- Equipment Types ---
