@@ -47,11 +47,36 @@ api.interceptors.response.use(
 )
 
 // Normalize an axios error into a human-readable message for UI display.
+
 export function getErrorMessage(error: unknown): string {
   if (axios.isAxiosError(error)) {
-    const data = error.response?.data as { detail?: string; message?: string } | undefined
-    return data?.detail || data?.message || error.message || "Something went wrong."
+    const data = error.response?.data as {
+      detail?: string | Array<{
+        loc?: (string | number)[]
+        msg?: string
+      }>
+      message?: string
+    } | undefined
+
+    if (Array.isArray(data?.detail)) {
+      return data.detail
+        .map((item) => {
+          const field = item.loc?.[item.loc.length - 1]
+          if (field === "password") {
+            return "Password must be at least 8 characters long."
+          }
+          return item.msg || "Invalid input."
+        })
+        .join(" ")
+    }
+
+    if (typeof data?.detail === "string") return data.detail
+    if (typeof data?.message === "string") return data.message
+
+    return error.message || "Something went wrong."
   }
+
   if (error instanceof Error) return error.message
   return "An unexpected error occurred."
 }
+
